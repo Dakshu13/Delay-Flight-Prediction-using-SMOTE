@@ -1,6 +1,6 @@
 # Delay-Flight-Prediction-using-SMOTE
 
-Here's the full README content — just copy everything between the lines and paste it into your GitHub README:
+
 
 ```markdown
 # ✈️ Pre-Departure Flight Delay Prediction using SMOTE
