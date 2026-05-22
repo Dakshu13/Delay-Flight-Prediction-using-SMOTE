@@ -1,8 +1,3 @@
-# Delay-Flight-Prediction-using-SMOTE
-
-
-
-```markdown
 # ✈️ Pre-Departure Flight Delay Prediction using SMOTE
 
 ![Python](https://img.shields.io/badge/Python-3.10-blue?logo=python&logoColor=white)
@@ -33,6 +28,7 @@
 Flight delays cost airlines billions and passengers valuable time. The aviation industry typically reacts to disruptions *after* they begin. This project flips that — building a machine learning system that predicts delays **before departure**, using only pre-departure features to eliminate data leakage entirely.
 
 **Target Variable:** `DEP_DEL15`
+
 | Class | Meaning |
 |-------|---------|
 | `0` | On Time (≤ 14 minutes late) |
@@ -59,8 +55,9 @@ Flight delays cost airlines billions and passengers valuable time. The aviation 
 - **Features:** Spatial, temporal, and airline details
 
 ### Class Distribution (Before SMOTE)
+
 | Class | Count | Percentage |
-|-------|-------|-----------|
+|-------|-------|------------|
 | On Time (0) | 1,287,747 | 78.8% |
 | Delayed (1) | 320,487 | 19.6% |
 | Missing (NaN) | 26,978 | 1.6% |
@@ -82,11 +79,6 @@ Flight delays cost airlines billions and passengers valuable time. The aviation 
 ### 2. Handling Imbalance — SMOTE
 
 SMOTE (Synthetic Minority Over-sampling Technique) was applied **on training data only** within the pipeline, improving the imbalance ratio from 4:1 to 2:1.
-
-```
-Before SMOTE → On Time: 887,822 (79.9%) | Delayed: 222,667 (20.1%)
-After SMOTE  → On Time: 887,822 (66.7%) | Delayed: 443,911 (33.3%)
-```
 
 ### 3. Modeling Strategy
 
@@ -114,6 +106,7 @@ After SMOTE  → On Time: 887,822 (66.7%) | Delayed: 443,911 (33.3%)
 - Optimal decision threshold: **0.458**
 
 ### Top Predictive Features
+
 | XGBoost | LightGBM |
 |---------|----------|
 | Departure Hour | Carrier Code |
@@ -126,53 +119,30 @@ After SMOTE  → On Time: 887,822 (66.7%) | Delayed: 443,911 (33.3%)
 
 ## 🗂️ Project Structure
 
-```
-Delay-Flight-Prediction-using-SMOTE/
-│
-├── data/                   # Raw and processed datasets
-├── notebooks/
-│   ├── 01_EDA.ipynb        # Exploratory Data Analysis
-│   ├── 02_Feature_Engineering.ipynb
-│   ├── 03_Modeling.ipynb   # Model training & evaluation
-│   └── 04_Tuning.ipynb     # Hyperparameter tuning & PR curve
-├── models/                 # Saved model artifacts
-├── outputs/                # Plots, confusion matrices, ROC curves
-├── README.md
-└── requirements.txt
-```
-
 ---
 
 ## 🚀 How to Run
 
 ### 1. Clone the repository
+
 ```bash
 git clone https://github.com/Dakshu13/Delay-Flight-Prediction-using-SMOTE.git
 cd Delay-Flight-Prediction-using-SMOTE
 ```
 
 ### 2. Install dependencies
+
 ```bash
 pip install -r requirements.txt
 ```
 
 ### 3. Run the notebooks in order
+
 ```bash
 jupyter notebook notebooks/01_EDA.ipynb
 ```
 
 ### Requirements
-```
-pandas
-numpy
-scikit-learn
-xgboost
-lightgbm
-imbalanced-learn
-matplotlib
-seaborn
-jupyter
-```
 
 ---
 
@@ -185,6 +155,3 @@ By using **only pre-departure data**, applying **temporal validation**, and comb
 ## 📄 License
 
 This project is licensed under the MIT License.
-```
-
-To add it on GitHub — tap **Code** → tap `README.md` → tap **Edit** → paste this in → commit.
