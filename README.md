@@ -1,5 +1,10 @@
 # ✈️ Pre-Departure Flight Delay Prediction using SMOTE
 
+## Why we built it
+
+To test whether a delay can be predicted before the plane leaves the gate.
+
+
 ![Python](https://img.shields.io/badge/Python-3.10-blue?logo=python&logoColor=white)
 ![XGBoost](https://img.shields.io/badge/Model-XGBoost-orange)
 ![SMOTE](https://img.shields.io/badge/Imbalance-SMOTE-red)
