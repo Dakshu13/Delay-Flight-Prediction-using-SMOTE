@@ -2,9 +2,7 @@
 
 ![Python](https://img.shields.io/badge/Python-3.10-blue?logo=python&logoColor=white)
 ![XGBoost](https://img.shields.io/badge/Model-XGBoost-orange)
-![LightGBM](https://img.shields.io/badge/Model-LightGBM-green)
 ![SMOTE](https://img.shields.io/badge/Imbalance-SMOTE-red)
-![License](https://img.shields.io/badge/License-MIT-lightgrey)
 ![Status](https://img.shields.io/badge/Status-Complete-brightgreen)
 
 > **Can we predict flight departure delays of 15+ minutes using only information available before the plane leaves the gate?**
@@ -17,7 +15,6 @@
 - [Dataset](#dataset)
 - [Methodology](#methodology)
 - [Results](#results)
-- [Project Structure](#project-structure)
 - [How to Run](#how-to-run)
 - [Conclusion](#conclusion)
 
@@ -25,7 +22,7 @@
 
 ## 📖 Overview
 
-Flight delays cost airlines billions and passengers valuable time. The aviation industry typically reacts to disruptions *after* they begin. This project flips that — building a machine learning system that predicts delays **before departure**, using only pre-departure features to eliminate data leakage entirely.
+Flight delays cost airlines billions and passengers valuable time. The aviation industry typically reacts to disruptions *after* they begin. This project flips that — building a machine learning system that predicts delays **before departure**, using pre-departure features, with delay and arrival columns removed to limit data leakage.
 
 **Target Variable:** `DEP_DEL15`
 
@@ -74,7 +71,7 @@ Flight delays cost airlines billions and passengers valuable time. The aviation 
 |-----------|-------------|
 | **Leakage Prevention** | Removed all post-departure variables (arrival delay, weather causes, etc.) |
 | **Categorical Encoding** | Label + frequency encoding for airlines, origins, destinations |
-| **Temporal Extraction** | Departure hour, day of week, and month extracted as cyclic features |
+| **Temporal Extraction** | Departure hour, arrival hour and a rush-hour flag |
 
 ### 2. Handling Imbalance — SMOTE
 
@@ -83,41 +80,26 @@ SMOTE (Synthetic Minority Over-sampling Technique) was applied **on training dat
 ### 3. Modeling Strategy
 
 - **Temporal split validation** — trained on Dec–Jan, tested on Feb to avoid look-ahead bias
-- **Models compared:** Logistic Regression, Decision Tree, XGBoost, LightGBM
-- **Hyperparameter tuning** applied to XGBoost (best performer)
-- **Optimal threshold:** 0.458 (selected via Precision-Recall curve)
+- **Models compared:** Logistic Regression, Decision Tree, XGBoost
+- **Class weighting:** also applied to all three models, on top of SMOTE
 
 ---
 
 ## 📈 Results
 
-### Model Performance — February Test Set
+### Model Performance, February test set (default 0.5 threshold)
 
-| Model | Accuracy | Precision | Recall | F1-Score | ROC-AUC | Train Time |
-|-------|----------|-----------|--------|----------|----------|------------|
-| Logistic Regression | 57.0% | 25.17% | 60.2% | 35.5% | 0.610 | 3.51s |
-| Decision Tree | 66.43% | 25.32% | 36.32% | 29.84% | 0.602 | 13.13s |
-| **XGBoost** ⭐ | **59.28%** | **26.71%** | **61.48%** | **37.24%** | **0.641** | 24.68s |
-| LightGBM | 58.94% | 26.57% | 61.78% | 37.16% | 0.640 | 21.12s |
+| Model | Accuracy | Precision | Recall | F1-Score | ROC-AUC |
+|-------|----------|-----------|--------|----------|---------|
+| Logistic Regression | 57.00% | 25.17% | 60.20% | 35.50% | 0.610 |
+| Decision Tree | 66.43% | 25.32% | 36.32% | 29.84% | 0.602 |
+| **XGBoost** | 48.53% | 24.58% | 78.25% | 37.41% | **0.640** |
 
-### 🏆 Winner: XGBoost
-- Highest ROC-AUC: **0.641**
-- Best F1-Score: **37.24%** (after tuning)
-- Optimal decision threshold: **0.458**
+XGBoost ranks delayed flights best (highest ROC-AUC). At a threshold of 0.541 it reaches 70% recall and 26% precision on delayed flights, with 54% accuracy.
 
-### Top Predictive Features
-
-| XGBoost | LightGBM |
-|---------|----------|
-| Departure Hour | Carrier Code |
-| Day of Week | Origin City Market |
-| Carrier Code | Distance |
-| Cancelled | Departure Hour |
-| Arrival Hour | Origin Airport |
-
----
-
-## 🗂️ Project Structure
+### Limitations
+- The 0.541 threshold was chosen on the February test set, so the figures at that threshold are optimistic. A separate validation month would fix this.
+- ROC-AUC of 0.640 is a weak signal. No weather or air traffic data is used.
 
 ---
 
@@ -133,25 +115,18 @@ cd Delay-Flight-Prediction-using-SMOTE
 ### 2. Install dependencies
 
 ```bash
-pip install -r requirements.txt
+pip install pandas numpy scikit-learn imbalanced-learn xgboost matplotlib seaborn jupyter
 ```
 
-### 3. Run the notebooks in order
+### 3. Run the notebook
 
-```bash
-jupyter notebook notebooks/01_EDA.ipynb
-```
-
-### Requirements
+Download the three monthly files from BTS, update the paths in the first cell, then open `FlightDelayPrediction.ipynb`.
 
 ---
 
 ## ✅ Conclusion
 
-By using **only pre-departure data**, applying **temporal validation**, and combining **SMOTE with XGBoost**, this project demonstrates that flight delays can be meaningfully predicted before a plane ever leaves the gate — turning reactive delay management into proactive forecasting.
+By using **only pre-departure data**, applying **temporal validation**, and combining **SMOTE with XGBoost**, this project shows that pre-departure data alone gives only a modest signal for flight delays.
 
 ---
 
-## 📄 License
-
-This project is licensed under the MIT License.
